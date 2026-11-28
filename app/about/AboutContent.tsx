@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 export default function AboutContent() {
   const router = useRouter();
   const doSomething = () => {
-    router.refresh("/about");
+    router.refresh();
   };
   const searchParams = useSearchParams();
 

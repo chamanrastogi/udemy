@@ -1,17 +1,15 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-interface HeaderProps {
-  site: string;
-} 
-const Header = ({site}:HeaderProps) => {
+
+const Header = () => {
   const pathname = usePathname();
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
         {/* Brand */}
         <Link className="navbar-brand" href="/">
-         {site}
+         MY Website
         </Link>
 
         {/* Mobile toggle */}

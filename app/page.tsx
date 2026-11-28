@@ -29,6 +29,19 @@ const Main = () => {
           </div>
         
         </div>
+          <Image
+          src='https://media.karanbajaj.com/karan-live/wp-content/uploads/2015/08/18160701/book-stack.jpg'
+          alt="Logo"
+          width={500}
+          height={300}
+         layout="responsive"
+          style={{
+            width: "200px",
+            height: "200px",
+          }}
+        />
+        <h2 className="my">Chaman rastogi</h2>
+     
       </div>
     </div>
   );

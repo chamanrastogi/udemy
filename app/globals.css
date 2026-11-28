@@ -9,4 +9,5 @@ body {
 }
 .my{
   color: red;
+  font-family: var(--font-augusta);
 }

@@ -6,6 +6,14 @@ import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 import Providers from "./components/Providers";
 const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "My Website";
+
+import Augusta from "next/font/local";
+
+const augusta_font = Augusta({
+  src: './fonts/Augusta.otf',
+  variable: "--font-augusta",
+});
+
 export const metadata: Metadata = {
   title: {
     default: APP_NAME,
@@ -22,10 +30,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={augusta_font.variable}>
       <body>
         <Providers>
-          <Header site={APP_NAME} />
+          <Header  />
           <main>{children}</main>
           <Footer />
         </Providers>

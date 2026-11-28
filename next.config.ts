@@ -1,14 +1,40 @@
 import type { NextConfig } from "next";
 
-
-const nextConfig: NextConfig = {
-
-   async headers() {
-    return [{
-      source: "/about",
-      headers: [{ key: "app-auth-key", value: "1345489884" }],
-    }];
+const securityHeaders = [
+  {
+    key: "X-Frame-Options",
+    value: "DENY",
   },
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=31536000; includeSubDomains",
+  },
+];
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  pageExtensions: ["tsx"],
+  distDir: "build",
+  compress :true,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+    ];
+  },
+  httpAgentOptions: {
+    keepAlive: true,  
+  },
+
   /* config options here */
   experimental: {
     agentFeedback: true,
@@ -23,12 +49,18 @@ const nextConfig: NextConfig = {
   //     },
   //   },
   // },
-  
+
   images: {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "media.karanbajaj.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "cdn.dummyjson.com",
+        pathname: "/**",
       },
     ],
   },
