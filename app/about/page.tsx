@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import "./about.css";
+import AboutContent from "./AboutContent";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -7,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <div className="container mt-5">
-      <h1>About Us</h1>
-    </div>
+    <Suspense fallback={<div className="container mt-5">Loading...</div>}>
+      <AboutContent />
+    </Suspense>
   );
 }
