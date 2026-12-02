@@ -1,3 +1,4 @@
+
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -10,6 +11,10 @@ const securityHeaders = [
     value: "nosniff",
   },
   {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin",
+  },
+  {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
   },
@@ -18,11 +23,16 @@ const securityHeaders = [
     value: "max-age=31536000; includeSubDomains",
   },
 ];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   pageExtensions: ["tsx"],
-  distDir: "build",
+
   compress :true,
+
+  // Optional custom build directory
+  distDir: "build",
+
   async headers() {
     return [
       {
@@ -31,24 +41,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  httpAgentOptions: {
-    keepAlive: true,  
-  },
-
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  // turbopack: {
-  //   rules: {
-  //     "*.css": {
-  //       loaders: ["@tailwindcss/turbopack"],
-  //       as: "*.css",
-  //     },
-  //   },
-  // },
 
   images: {
     remotePatterns: [

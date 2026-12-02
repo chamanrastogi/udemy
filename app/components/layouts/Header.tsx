@@ -58,6 +58,14 @@ const Header = () => {
             </li>
             <li className="nav-item">
               <Link
+                className={`nav-link ${pathname === "/admin" ? "active" : ""}`}
+                href="/admin"
+              >
+                Admin
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
                 className={`nav-link ${pathname === "/api" ? "active" : ""}`}
                 href="/api"
               >
